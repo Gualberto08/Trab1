@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package segmentacao;
+
+service SegmentacaoService {
+  rpc ProcessarBloco (BlocoRequest) returns (BlocoResponse);
+  rpc Status (StatusRequest) returns (StatusResponse);
+}
+
+message BlocoRequest {
+  int32 id_bloco = 1;
+  string mensagem = 2;
+}
+
+message BlocoResponse {
+  int32 id_bloco = 1;
+  string resultado = 2;
+}
+
+message StatusRequest {}
+
+message StatusResponse {
+  string status = 1;
+  string nome_maquina = 2;
+}
